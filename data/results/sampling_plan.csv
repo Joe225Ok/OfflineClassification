@@ -1,0 +1,14 @@
+category,label,available,sampled
+Benign,BenignTraffic,398330,398330
+DDoS,DDoS-HTTP_Flood,505720,100000
+DDoS,DDoS-ACK_Fragmentation,2450086,100000
+DoS,DoS-HTTP_Flood,1642744,41666
+DoS,DoS-UDP_Flood,5210530,41667
+DoS,DoS-SYN_Flood,16290644,41667
+Recon,VulnerabilityScan,442158,100000
+Web-based,SqlInjection,6603,6603
+Web-based,Uploading_Attack,1348,1348
+Web-based,XSS,3377,3377
+Brute force,DictionaryBruteForce,3619,3619
+Spoofing,DNS_Spoofing,72885,25000
+Spoofing,MITM-ArpSpoofing,76282,25000

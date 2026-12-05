@@ -1,0 +1,5 @@
+model,Benign,DDoS,DoS,Recon,Web-based,Brute force,I do not know
+MLP,0.00128,0.0004,0.02484,0.0,0.0,0.0,0.97348
+XGBoost,0.0033,0.0,0.02908,0.00018,0.0,0.0,0.96744
+logistic regression,0.0,0.00094,0.00014,0.0,0.0,0.0,0.99892
+random forest,0.0,0.0,0.00836,0.0,0.0,0.0,0.99164

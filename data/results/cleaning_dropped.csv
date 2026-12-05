@@ -1,0 +1,14 @@
+,rows dropped (negative value)
+BenignTraffic,0
+DictionaryBruteForce,0
+DDoS-ACK_Fragmentation,0
+DDoS-HTTP_Flood,0
+DoS-SYN_Flood,0
+DoS-HTTP_Flood,0
+DoS-UDP_Flood,6
+VulnerabilityScan,0
+MITM-ArpSpoofing,0
+DNS_Spoofing,0
+SqlInjection,0
+Uploading_Attack,0
+XSS,0

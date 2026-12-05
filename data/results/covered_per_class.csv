@@ -1,0 +1,25 @@
+model,class,answered,precision,recall,F1,covered flows of the class
+MLP,Benign,True,0.9927461139896373,0.9886480908152735,0.9906928645294726,969
+MLP,DDoS,True,0.984780798061634,0.9978134949556945,0.9912543109197264,26069
+MLP,DoS,True,0.9939678878736805,0.9654489057384111,0.9795008523099786,11606
+MLP,Recon,False,,0.0,0.0,8
+MLP,Web-based,False,,,,0
+MLP,Brute force,False,,,,0
+XGBoost,Benign,True,0.9774030354131534,0.9840407470288625,0.9807106598984772,2945
+XGBoost,DDoS,True,0.9988520826500492,0.9998358502954695,0.999343724364233,18276
+XGBoost,DoS,True,0.999846484494934,0.9977022058823529,0.9987731942953535,13056
+XGBoost,Recon,True,0.9375,0.9410112359550562,0.9392523364485982,1068
+XGBoost,Web-based,False,,0.0,0.0,14
+XGBoost,Brute force,False,,,,0
+logistic regression,Benign,False,,0.0,0.0,102
+logistic regression,DDoS,True,0.9903660886319846,0.9989365993179568,0.9946328818138669,27271
+logistic regression,DoS,True,0.9905780032614604,0.9681246679652913,0.9792226401576214,5647
+logistic regression,Recon,False,,0.0,0.0,6
+logistic regression,Web-based,False,,,,0
+logistic regression,Brute force,False,,,,0
+random forest,Benign,False,,0.0,0.0,9
+random forest,DDoS,False,,0.0,0.0,147
+random forest,DoS,True,0.9885184367410025,1.0,0.9942260715078837,13431
+random forest,Recon,False,,,,0
+random forest,Web-based,False,,,,0
+random forest,Brute force,False,,,,0

@@ -1,0 +1,12 @@
+# Data: raw download, caches, models, staging and backups stay local. Result tables and figures are kept.
+data/*
+!data/results/
+!data/figures/
+
+# Local editor and environment settings
+.env
+.vscode/
+
+# Python caches
+__pycache__/
+*.pyc

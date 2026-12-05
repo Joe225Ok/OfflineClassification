@@ -1,0 +1,505 @@
+setting,model,true,answer,rows
+1. all rows,MLP,Benign,Benign,73632
+1. all rows,MLP,Benign,DDoS,611
+1. all rows,MLP,Benign,DoS,298
+1. all rows,MLP,Benign,Recon,4926
+1. all rows,MLP,Benign,Web-based,177
+1. all rows,MLP,Benign,Brute force,22
+1. all rows,MLP,Benign,I do not know,0
+1. all rows,MLP,DDoS,Benign,2633
+1. all rows,MLP,DDoS,DDoS,36344
+1. all rows,MLP,DDoS,DoS,927
+1. all rows,MLP,DDoS,Recon,62
+1. all rows,MLP,DDoS,Web-based,28
+1. all rows,MLP,DDoS,Brute force,6
+1. all rows,MLP,DDoS,I do not know,0
+1. all rows,MLP,DoS,Benign,1766
+1. all rows,MLP,DoS,DDoS,8243
+1. all rows,MLP,DoS,DoS,13800
+1. all rows,MLP,DoS,Recon,1080
+1. all rows,MLP,DoS,Web-based,15
+1. all rows,MLP,DoS,Brute force,95
+1. all rows,MLP,DoS,I do not know,0
+1. all rows,MLP,Recon,Benign,11732
+1. all rows,MLP,Recon,DDoS,50
+1. all rows,MLP,Recon,DoS,48
+1. all rows,MLP,Recon,Recon,8117
+1. all rows,MLP,Recon,Web-based,51
+1. all rows,MLP,Recon,Brute force,2
+1. all rows,MLP,Recon,I do not know,0
+1. all rows,MLP,Web-based,Benign,1049
+1. all rows,MLP,Web-based,DDoS,36
+1. all rows,MLP,Web-based,DoS,12
+1. all rows,MLP,Web-based,Recon,912
+1. all rows,MLP,Web-based,Web-based,253
+1. all rows,MLP,Web-based,Brute force,4
+1. all rows,MLP,Web-based,I do not know,0
+1. all rows,MLP,Brute force,Benign,465
+1. all rows,MLP,Brute force,DDoS,26
+1. all rows,MLP,Brute force,DoS,1
+1. all rows,MLP,Brute force,Recon,163
+1. all rows,MLP,Brute force,Web-based,39
+1. all rows,MLP,Brute force,Brute force,30
+1. all rows,MLP,Brute force,I do not know,0
+2. gate removed,MLP,Benign,Benign,68489
+2. gate removed,MLP,Benign,DDoS,599
+2. gate removed,MLP,Benign,DoS,269
+2. gate removed,MLP,Benign,Recon,4911
+2. gate removed,MLP,Benign,Web-based,156
+2. gate removed,MLP,Benign,Brute force,21
+2. gate removed,MLP,Benign,I do not know,5221
+2. gate removed,MLP,DDoS,Benign,2548
+2. gate removed,MLP,DDoS,DDoS,34716
+2. gate removed,MLP,DDoS,DoS,904
+2. gate removed,MLP,DDoS,Recon,62
+2. gate removed,MLP,DDoS,Web-based,20
+2. gate removed,MLP,DDoS,Brute force,6
+2. gate removed,MLP,DDoS,I do not know,1744
+2. gate removed,MLP,DoS,Benign,1644
+2. gate removed,MLP,DoS,DDoS,6132
+2. gate removed,MLP,DoS,DoS,13225
+2. gate removed,MLP,DoS,Recon,1077
+2. gate removed,MLP,DoS,Web-based,12
+2. gate removed,MLP,DoS,Brute force,95
+2. gate removed,MLP,DoS,I do not know,2814
+2. gate removed,MLP,Recon,Benign,11221
+2. gate removed,MLP,Recon,DDoS,46
+2. gate removed,MLP,Recon,DoS,43
+2. gate removed,MLP,Recon,Recon,8026
+2. gate removed,MLP,Recon,Web-based,21
+2. gate removed,MLP,Recon,Brute force,2
+2. gate removed,MLP,Recon,I do not know,641
+2. gate removed,MLP,Web-based,Benign,1005
+2. gate removed,MLP,Web-based,DDoS,33
+2. gate removed,MLP,Web-based,DoS,11
+2. gate removed,MLP,Web-based,Recon,911
+2. gate removed,MLP,Web-based,Web-based,237
+2. gate removed,MLP,Web-based,Brute force,4
+2. gate removed,MLP,Web-based,I do not know,65
+2. gate removed,MLP,Brute force,Benign,453
+2. gate removed,MLP,Brute force,DDoS,25
+2. gate removed,MLP,Brute force,DoS,1
+2. gate removed,MLP,Brute force,Recon,160
+2. gate removed,MLP,Brute force,Web-based,37
+2. gate removed,MLP,Brute force,Brute force,30
+2. gate removed,MLP,Brute force,I do not know,18
+"3. ""I do not know"" removed",MLP,Benign,Benign,958
+"3. ""I do not know"" removed",MLP,Benign,DDoS,2
+"3. ""I do not know"" removed",MLP,Benign,DoS,9
+"3. ""I do not know"" removed",MLP,Benign,Recon,0
+"3. ""I do not know"" removed",MLP,Benign,Web-based,0
+"3. ""I do not know"" removed",MLP,Benign,Brute force,0
+"3. ""I do not know"" removed",MLP,Benign,I do not know,78697
+"3. ""I do not know"" removed",MLP,DDoS,Benign,4
+"3. ""I do not know"" removed",MLP,DDoS,DDoS,26012
+"3. ""I do not know"" removed",MLP,DDoS,DoS,53
+"3. ""I do not know"" removed",MLP,DDoS,Recon,0
+"3. ""I do not know"" removed",MLP,DDoS,Web-based,0
+"3. ""I do not know"" removed",MLP,DDoS,Brute force,0
+"3. ""I do not know"" removed",MLP,DDoS,I do not know,13931
+"3. ""I do not know"" removed",MLP,DoS,Benign,1
+"3. ""I do not know"" removed",MLP,DoS,DDoS,400
+"3. ""I do not know"" removed",MLP,DoS,DoS,11205
+"3. ""I do not know"" removed",MLP,DoS,Recon,0
+"3. ""I do not know"" removed",MLP,DoS,Web-based,0
+"3. ""I do not know"" removed",MLP,DoS,Brute force,0
+"3. ""I do not know"" removed",MLP,DoS,I do not know,13393
+"3. ""I do not know"" removed",MLP,Recon,Benign,2
+"3. ""I do not know"" removed",MLP,Recon,DDoS,0
+"3. ""I do not know"" removed",MLP,Recon,DoS,6
+"3. ""I do not know"" removed",MLP,Recon,Recon,0
+"3. ""I do not know"" removed",MLP,Recon,Web-based,0
+"3. ""I do not know"" removed",MLP,Recon,Brute force,0
+"3. ""I do not know"" removed",MLP,Recon,I do not know,19992
+"3. ""I do not know"" removed",MLP,Web-based,Benign,0
+"3. ""I do not know"" removed",MLP,Web-based,DDoS,0
+"3. ""I do not know"" removed",MLP,Web-based,DoS,0
+"3. ""I do not know"" removed",MLP,Web-based,Recon,0
+"3. ""I do not know"" removed",MLP,Web-based,Web-based,0
+"3. ""I do not know"" removed",MLP,Web-based,Brute force,0
+"3. ""I do not know"" removed",MLP,Web-based,I do not know,2266
+"3. ""I do not know"" removed",MLP,Brute force,Benign,0
+"3. ""I do not know"" removed",MLP,Brute force,DDoS,0
+"3. ""I do not know"" removed",MLP,Brute force,DoS,0
+"3. ""I do not know"" removed",MLP,Brute force,Recon,0
+"3. ""I do not know"" removed",MLP,Brute force,Web-based,0
+"3. ""I do not know"" removed",MLP,Brute force,Brute force,0
+"3. ""I do not know"" removed",MLP,Brute force,I do not know,724
+1. all rows,XGBoost,Benign,Benign,73057
+1. all rows,XGBoost,Benign,DDoS,497
+1. all rows,XGBoost,Benign,DoS,44
+1. all rows,XGBoost,Benign,Recon,5456
+1. all rows,XGBoost,Benign,Web-based,284
+1. all rows,XGBoost,Benign,Brute force,328
+1. all rows,XGBoost,Benign,I do not know,0
+1. all rows,XGBoost,DDoS,Benign,1584
+1. all rows,XGBoost,DDoS,DDoS,37804
+1. all rows,XGBoost,DDoS,DoS,572
+1. all rows,XGBoost,DDoS,Recon,30
+1. all rows,XGBoost,DDoS,Web-based,9
+1. all rows,XGBoost,DDoS,Brute force,1
+1. all rows,XGBoost,DDoS,I do not know,0
+1. all rows,XGBoost,DoS,Benign,1511
+1. all rows,XGBoost,DoS,DDoS,7197
+1. all rows,XGBoost,DoS,DoS,15337
+1. all rows,XGBoost,DoS,Recon,771
+1. all rows,XGBoost,DoS,Web-based,39
+1. all rows,XGBoost,DoS,Brute force,144
+1. all rows,XGBoost,DoS,I do not know,0
+1. all rows,XGBoost,Recon,Benign,10578
+1. all rows,XGBoost,Recon,DDoS,44
+1. all rows,XGBoost,Recon,DoS,45
+1. all rows,XGBoost,Recon,Recon,9045
+1. all rows,XGBoost,Recon,Web-based,208
+1. all rows,XGBoost,Recon,Brute force,80
+1. all rows,XGBoost,Recon,I do not know,0
+1. all rows,XGBoost,Web-based,Benign,908
+1. all rows,XGBoost,Web-based,DDoS,17
+1. all rows,XGBoost,Web-based,DoS,7
+1. all rows,XGBoost,Web-based,Recon,800
+1. all rows,XGBoost,Web-based,Web-based,469
+1. all rows,XGBoost,Web-based,Brute force,65
+1. all rows,XGBoost,Web-based,I do not know,0
+1. all rows,XGBoost,Brute force,Benign,434
+1. all rows,XGBoost,Brute force,DDoS,7
+1. all rows,XGBoost,Brute force,DoS,0
+1. all rows,XGBoost,Brute force,Recon,125
+1. all rows,XGBoost,Brute force,Web-based,63
+1. all rows,XGBoost,Brute force,Brute force,95
+1. all rows,XGBoost,Brute force,I do not know,0
+2. gate removed,XGBoost,Benign,Benign,67995
+2. gate removed,XGBoost,Benign,DDoS,485
+2. gate removed,XGBoost,Benign,DoS,41
+2. gate removed,XGBoost,Benign,Recon,5376
+2. gate removed,XGBoost,Benign,Web-based,220
+2. gate removed,XGBoost,Benign,Brute force,328
+2. gate removed,XGBoost,Benign,I do not know,5221
+2. gate removed,XGBoost,DDoS,Benign,1524
+2. gate removed,XGBoost,DDoS,DDoS,36130
+2. gate removed,XGBoost,DDoS,DoS,565
+2. gate removed,XGBoost,DDoS,Recon,30
+2. gate removed,XGBoost,DDoS,Web-based,6
+2. gate removed,XGBoost,DDoS,Brute force,1
+2. gate removed,XGBoost,DDoS,I do not know,1744
+2. gate removed,XGBoost,DoS,Benign,1412
+2. gate removed,XGBoost,DoS,DDoS,5225
+2. gate removed,XGBoost,DoS,DoS,14630
+2. gate removed,XGBoost,DoS,Recon,737
+2. gate removed,XGBoost,DoS,Web-based,37
+2. gate removed,XGBoost,DoS,Brute force,144
+2. gate removed,XGBoost,DoS,I do not know,2814
+2. gate removed,XGBoost,Recon,Benign,10190
+2. gate removed,XGBoost,Recon,DDoS,41
+2. gate removed,XGBoost,Recon,DoS,44
+2. gate removed,XGBoost,Recon,Recon,8808
+2. gate removed,XGBoost,Recon,Web-based,196
+2. gate removed,XGBoost,Recon,Brute force,80
+2. gate removed,XGBoost,Recon,I do not know,641
+2. gate removed,XGBoost,Web-based,Benign,873
+2. gate removed,XGBoost,Web-based,DDoS,17
+2. gate removed,XGBoost,Web-based,DoS,6
+2. gate removed,XGBoost,Web-based,Recon,794
+2. gate removed,XGBoost,Web-based,Web-based,446
+2. gate removed,XGBoost,Web-based,Brute force,65
+2. gate removed,XGBoost,Web-based,I do not know,65
+2. gate removed,XGBoost,Brute force,Benign,421
+2. gate removed,XGBoost,Brute force,DDoS,7
+2. gate removed,XGBoost,Brute force,DoS,0
+2. gate removed,XGBoost,Brute force,Recon,122
+2. gate removed,XGBoost,Brute force,Web-based,62
+2. gate removed,XGBoost,Brute force,Brute force,94
+2. gate removed,XGBoost,Brute force,I do not know,18
+"3. ""I do not know"" removed",XGBoost,Benign,Benign,2898
+"3. ""I do not know"" removed",XGBoost,Benign,DDoS,0
+"3. ""I do not know"" removed",XGBoost,Benign,DoS,1
+"3. ""I do not know"" removed",XGBoost,Benign,Recon,46
+"3. ""I do not know"" removed",XGBoost,Benign,Web-based,0
+"3. ""I do not know"" removed",XGBoost,Benign,Brute force,0
+"3. ""I do not know"" removed",XGBoost,Benign,I do not know,76721
+"3. ""I do not know"" removed",XGBoost,DDoS,Benign,3
+"3. ""I do not know"" removed",XGBoost,DDoS,DDoS,18273
+"3. ""I do not know"" removed",XGBoost,DDoS,DoS,0
+"3. ""I do not know"" removed",XGBoost,DDoS,Recon,0
+"3. ""I do not know"" removed",XGBoost,DDoS,Web-based,0
+"3. ""I do not know"" removed",XGBoost,DDoS,Brute force,0
+"3. ""I do not know"" removed",XGBoost,DDoS,I do not know,21724
+"3. ""I do not know"" removed",XGBoost,DoS,Benign,0
+"3. ""I do not know"" removed",XGBoost,DoS,DDoS,21
+"3. ""I do not know"" removed",XGBoost,DoS,DoS,13026
+"3. ""I do not know"" removed",XGBoost,DoS,Recon,9
+"3. ""I do not know"" removed",XGBoost,DoS,Web-based,0
+"3. ""I do not know"" removed",XGBoost,DoS,Brute force,0
+"3. ""I do not know"" removed",XGBoost,DoS,I do not know,11943
+"3. ""I do not know"" removed",XGBoost,Recon,Benign,62
+"3. ""I do not know"" removed",XGBoost,Recon,DDoS,0
+"3. ""I do not know"" removed",XGBoost,Recon,DoS,1
+"3. ""I do not know"" removed",XGBoost,Recon,Recon,1005
+"3. ""I do not know"" removed",XGBoost,Recon,Web-based,0
+"3. ""I do not know"" removed",XGBoost,Recon,Brute force,0
+"3. ""I do not know"" removed",XGBoost,Recon,I do not know,18932
+"3. ""I do not know"" removed",XGBoost,Web-based,Benign,2
+"3. ""I do not know"" removed",XGBoost,Web-based,DDoS,0
+"3. ""I do not know"" removed",XGBoost,Web-based,DoS,0
+"3. ""I do not know"" removed",XGBoost,Web-based,Recon,12
+"3. ""I do not know"" removed",XGBoost,Web-based,Web-based,0
+"3. ""I do not know"" removed",XGBoost,Web-based,Brute force,0
+"3. ""I do not know"" removed",XGBoost,Web-based,I do not know,2252
+"3. ""I do not know"" removed",XGBoost,Brute force,Benign,0
+"3. ""I do not know"" removed",XGBoost,Brute force,DDoS,0
+"3. ""I do not know"" removed",XGBoost,Brute force,DoS,0
+"3. ""I do not know"" removed",XGBoost,Brute force,Recon,0
+"3. ""I do not know"" removed",XGBoost,Brute force,Web-based,0
+"3. ""I do not know"" removed",XGBoost,Brute force,Brute force,0
+"3. ""I do not know"" removed",XGBoost,Brute force,I do not know,724
+1. all rows,logistic regression,Benign,Benign,75174
+1. all rows,logistic regression,Benign,DDoS,1877
+1. all rows,logistic regression,Benign,DoS,1372
+1. all rows,logistic regression,Benign,Recon,1241
+1. all rows,logistic regression,Benign,Web-based,0
+1. all rows,logistic regression,Benign,Brute force,2
+1. all rows,logistic regression,Benign,I do not know,0
+1. all rows,logistic regression,DDoS,Benign,2360
+1. all rows,logistic regression,DDoS,DDoS,37221
+1. all rows,logistic regression,DDoS,DoS,222
+1. all rows,logistic regression,DDoS,Recon,197
+1. all rows,logistic regression,DDoS,Web-based,0
+1. all rows,logistic regression,DDoS,Brute force,0
+1. all rows,logistic regression,DDoS,I do not know,0
+1. all rows,logistic regression,DoS,Benign,4444
+1. all rows,logistic regression,DoS,DDoS,7655
+1. all rows,logistic regression,DoS,DoS,10616
+1. all rows,logistic regression,DoS,Recon,2283
+1. all rows,logistic regression,DoS,Web-based,1
+1. all rows,logistic regression,DoS,Brute force,0
+1. all rows,logistic regression,DoS,I do not know,0
+1. all rows,logistic regression,Recon,Benign,19415
+1. all rows,logistic regression,Recon,DDoS,259
+1. all rows,logistic regression,Recon,DoS,180
+1. all rows,logistic regression,Recon,Recon,146
+1. all rows,logistic regression,Recon,Web-based,0
+1. all rows,logistic regression,Recon,Brute force,0
+1. all rows,logistic regression,Recon,I do not know,0
+1. all rows,logistic regression,Web-based,Benign,2213
+1. all rows,logistic regression,Web-based,DDoS,21
+1. all rows,logistic regression,Web-based,DoS,8
+1. all rows,logistic regression,Web-based,Recon,23
+1. all rows,logistic regression,Web-based,Web-based,1
+1. all rows,logistic regression,Web-based,Brute force,0
+1. all rows,logistic regression,Web-based,I do not know,0
+1. all rows,logistic regression,Brute force,Benign,681
+1. all rows,logistic regression,Brute force,DDoS,38
+1. all rows,logistic regression,Brute force,DoS,0
+1. all rows,logistic regression,Brute force,Recon,5
+1. all rows,logistic regression,Brute force,Web-based,0
+1. all rows,logistic regression,Brute force,Brute force,0
+1. all rows,logistic regression,Brute force,I do not know,0
+2. gate removed,logistic regression,Benign,Benign,70416
+2. gate removed,logistic regression,Benign,DDoS,1711
+2. gate removed,logistic regression,Benign,DoS,1349
+2. gate removed,logistic regression,Benign,Recon,969
+2. gate removed,logistic regression,Benign,Web-based,0
+2. gate removed,logistic regression,Benign,Brute force,0
+2. gate removed,logistic regression,Benign,I do not know,5221
+2. gate removed,logistic regression,DDoS,Benign,2223
+2. gate removed,logistic regression,DDoS,DDoS,35685
+2. gate removed,logistic regression,DDoS,DoS,155
+2. gate removed,logistic regression,DDoS,Recon,193
+2. gate removed,logistic regression,DDoS,Web-based,0
+2. gate removed,logistic regression,DDoS,Brute force,0
+2. gate removed,logistic regression,DDoS,I do not know,1744
+2. gate removed,logistic regression,DoS,Benign,4258
+2. gate removed,logistic regression,DoS,DDoS,7500
+2. gate removed,logistic regression,DoS,DoS,10147
+2. gate removed,logistic regression,DoS,Recon,280
+2. gate removed,logistic regression,DoS,Web-based,0
+2. gate removed,logistic regression,DoS,Brute force,0
+2. gate removed,logistic regression,DoS,I do not know,2814
+2. gate removed,logistic regression,Recon,Benign,18858
+2. gate removed,logistic regression,Recon,DDoS,236
+2. gate removed,logistic regression,Recon,DoS,131
+2. gate removed,logistic regression,Recon,Recon,134
+2. gate removed,logistic regression,Recon,Web-based,0
+2. gate removed,logistic regression,Recon,Brute force,0
+2. gate removed,logistic regression,Recon,I do not know,641
+2. gate removed,logistic regression,Web-based,Benign,2155
+2. gate removed,logistic regression,Web-based,DDoS,19
+2. gate removed,logistic regression,Web-based,DoS,8
+2. gate removed,logistic regression,Web-based,Recon,19
+2. gate removed,logistic regression,Web-based,Web-based,0
+2. gate removed,logistic regression,Web-based,Brute force,0
+2. gate removed,logistic regression,Web-based,I do not know,65
+2. gate removed,logistic regression,Brute force,Benign,665
+2. gate removed,logistic regression,Brute force,DDoS,38
+2. gate removed,logistic regression,Brute force,DoS,0
+2. gate removed,logistic regression,Brute force,Recon,3
+2. gate removed,logistic regression,Brute force,Web-based,0
+2. gate removed,logistic regression,Brute force,Brute force,0
+2. gate removed,logistic regression,Brute force,I do not know,18
+"3. ""I do not know"" removed",logistic regression,Benign,Benign,0
+"3. ""I do not know"" removed",logistic regression,Benign,DDoS,80
+"3. ""I do not know"" removed",logistic regression,Benign,DoS,22
+"3. ""I do not know"" removed",logistic regression,Benign,Recon,0
+"3. ""I do not know"" removed",logistic regression,Benign,Web-based,0
+"3. ""I do not know"" removed",logistic regression,Benign,Brute force,0
+"3. ""I do not know"" removed",logistic regression,Benign,I do not know,79564
+"3. ""I do not know"" removed",logistic regression,DDoS,Benign,0
+"3. ""I do not know"" removed",logistic regression,DDoS,DDoS,27242
+"3. ""I do not know"" removed",logistic regression,DDoS,DoS,29
+"3. ""I do not know"" removed",logistic regression,DDoS,Recon,0
+"3. ""I do not know"" removed",logistic regression,DDoS,Web-based,0
+"3. ""I do not know"" removed",logistic regression,DDoS,Brute force,0
+"3. ""I do not know"" removed",logistic regression,DDoS,I do not know,12729
+"3. ""I do not know"" removed",logistic regression,DoS,Benign,0
+"3. ""I do not know"" removed",logistic regression,DoS,DDoS,180
+"3. ""I do not know"" removed",logistic regression,DoS,DoS,5467
+"3. ""I do not know"" removed",logistic regression,DoS,Recon,0
+"3. ""I do not know"" removed",logistic regression,DoS,Web-based,0
+"3. ""I do not know"" removed",logistic regression,DoS,Brute force,0
+"3. ""I do not know"" removed",logistic regression,DoS,I do not know,19352
+"3. ""I do not know"" removed",logistic regression,Recon,Benign,0
+"3. ""I do not know"" removed",logistic regression,Recon,DDoS,5
+"3. ""I do not know"" removed",logistic regression,Recon,DoS,1
+"3. ""I do not know"" removed",logistic regression,Recon,Recon,0
+"3. ""I do not know"" removed",logistic regression,Recon,Web-based,0
+"3. ""I do not know"" removed",logistic regression,Recon,Brute force,0
+"3. ""I do not know"" removed",logistic regression,Recon,I do not know,19994
+"3. ""I do not know"" removed",logistic regression,Web-based,Benign,0
+"3. ""I do not know"" removed",logistic regression,Web-based,DDoS,0
+"3. ""I do not know"" removed",logistic regression,Web-based,DoS,0
+"3. ""I do not know"" removed",logistic regression,Web-based,Recon,0
+"3. ""I do not know"" removed",logistic regression,Web-based,Web-based,0
+"3. ""I do not know"" removed",logistic regression,Web-based,Brute force,0
+"3. ""I do not know"" removed",logistic regression,Web-based,I do not know,2266
+"3. ""I do not know"" removed",logistic regression,Brute force,Benign,0
+"3. ""I do not know"" removed",logistic regression,Brute force,DDoS,0
+"3. ""I do not know"" removed",logistic regression,Brute force,DoS,0
+"3. ""I do not know"" removed",logistic regression,Brute force,Recon,0
+"3. ""I do not know"" removed",logistic regression,Brute force,Web-based,0
+"3. ""I do not know"" removed",logistic regression,Brute force,Brute force,0
+"3. ""I do not know"" removed",logistic regression,Brute force,I do not know,724
+1. all rows,random forest,Benign,Benign,67120
+1. all rows,random forest,Benign,DDoS,782
+1. all rows,random forest,Benign,DoS,202
+1. all rows,random forest,Benign,Recon,9974
+1. all rows,random forest,Benign,Web-based,1057
+1. all rows,random forest,Benign,Brute force,531
+1. all rows,random forest,Benign,I do not know,0
+1. all rows,random forest,DDoS,Benign,1541
+1. all rows,random forest,DDoS,DDoS,37633
+1. all rows,random forest,DDoS,DoS,738
+1. all rows,random forest,DDoS,Recon,72
+1. all rows,random forest,DDoS,Web-based,10
+1. all rows,random forest,DDoS,Brute force,6
+1. all rows,random forest,DDoS,I do not know,0
+1. all rows,random forest,DoS,Benign,3069
+1. all rows,random forest,DoS,DDoS,5232
+1. all rows,random forest,DoS,DoS,15743
+1. all rows,random forest,DoS,Recon,794
+1. all rows,random forest,DoS,Web-based,128
+1. all rows,random forest,DoS,Brute force,33
+1. all rows,random forest,DoS,I do not know,0
+1. all rows,random forest,Recon,Benign,9099
+1. all rows,random forest,Recon,DDoS,235
+1. all rows,random forest,Recon,DoS,131
+1. all rows,random forest,Recon,Recon,9782
+1. all rows,random forest,Recon,Web-based,569
+1. all rows,random forest,Recon,Brute force,184
+1. all rows,random forest,Recon,I do not know,0
+1. all rows,random forest,Web-based,Benign,654
+1. all rows,random forest,Web-based,DDoS,29
+1. all rows,random forest,Web-based,DoS,7
+1. all rows,random forest,Web-based,Recon,946
+1. all rows,random forest,Web-based,Web-based,552
+1. all rows,random forest,Web-based,Brute force,78
+1. all rows,random forest,Web-based,I do not know,0
+1. all rows,random forest,Brute force,Benign,299
+1. all rows,random forest,Brute force,DDoS,14
+1. all rows,random forest,Brute force,DoS,3
+1. all rows,random forest,Brute force,Recon,132
+1. all rows,random forest,Brute force,Web-based,138
+1. all rows,random forest,Brute force,Brute force,138
+1. all rows,random forest,Brute force,I do not know,0
+2. gate removed,random forest,Benign,Benign,62129
+2. gate removed,random forest,Benign,DDoS,771
+2. gate removed,random forest,Benign,DoS,199
+2. gate removed,random forest,Benign,Recon,9826
+2. gate removed,random forest,Benign,Web-based,989
+2. gate removed,random forest,Benign,Brute force,531
+2. gate removed,random forest,Benign,I do not know,5221
+2. gate removed,random forest,DDoS,Benign,1484
+2. gate removed,random forest,DDoS,DDoS,35957
+2. gate removed,random forest,DDoS,DoS,729
+2. gate removed,random forest,DDoS,Recon,70
+2. gate removed,random forest,DDoS,Web-based,10
+2. gate removed,random forest,DDoS,Brute force,6
+2. gate removed,random forest,DDoS,I do not know,1744
+2. gate removed,random forest,DoS,Benign,1216
+2. gate removed,random forest,DoS,DDoS,5070
+2. gate removed,random forest,DoS,DoS,14978
+2. gate removed,random forest,DoS,Recon,761
+2. gate removed,random forest,DoS,Web-based,127
+2. gate removed,random forest,DoS,Brute force,33
+2. gate removed,random forest,DoS,I do not know,2814
+2. gate removed,random forest,Recon,Benign,8758
+2. gate removed,random forest,Recon,DDoS,199
+2. gate removed,random forest,Recon,DoS,128
+2. gate removed,random forest,Recon,Recon,9558
+2. gate removed,random forest,Recon,Web-based,532
+2. gate removed,random forest,Recon,Brute force,184
+2. gate removed,random forest,Recon,I do not know,641
+2. gate removed,random forest,Web-based,Benign,620
+2. gate removed,random forest,Web-based,DDoS,28
+2. gate removed,random forest,Web-based,DoS,7
+2. gate removed,random forest,Web-based,Recon,940
+2. gate removed,random forest,Web-based,Web-based,528
+2. gate removed,random forest,Web-based,Brute force,78
+2. gate removed,random forest,Web-based,I do not know,65
+2. gate removed,random forest,Brute force,Benign,286
+2. gate removed,random forest,Brute force,DDoS,13
+2. gate removed,random forest,Brute force,DoS,3
+2. gate removed,random forest,Brute force,Recon,130
+2. gate removed,random forest,Brute force,Web-based,137
+2. gate removed,random forest,Brute force,Brute force,137
+2. gate removed,random forest,Brute force,I do not know,18
+"3. ""I do not know"" removed",random forest,Benign,Benign,0
+"3. ""I do not know"" removed",random forest,Benign,DDoS,0
+"3. ""I do not know"" removed",random forest,Benign,DoS,9
+"3. ""I do not know"" removed",random forest,Benign,Recon,0
+"3. ""I do not know"" removed",random forest,Benign,Web-based,0
+"3. ""I do not know"" removed",random forest,Benign,Brute force,0
+"3. ""I do not know"" removed",random forest,Benign,I do not know,79657
+"3. ""I do not know"" removed",random forest,DDoS,Benign,0
+"3. ""I do not know"" removed",random forest,DDoS,DDoS,0
+"3. ""I do not know"" removed",random forest,DDoS,DoS,147
+"3. ""I do not know"" removed",random forest,DDoS,Recon,0
+"3. ""I do not know"" removed",random forest,DDoS,Web-based,0
+"3. ""I do not know"" removed",random forest,DDoS,Brute force,0
+"3. ""I do not know"" removed",random forest,DDoS,I do not know,39853
+"3. ""I do not know"" removed",random forest,DoS,Benign,0
+"3. ""I do not know"" removed",random forest,DoS,DDoS,0
+"3. ""I do not know"" removed",random forest,DoS,DoS,13431
+"3. ""I do not know"" removed",random forest,DoS,Recon,0
+"3. ""I do not know"" removed",random forest,DoS,Web-based,0
+"3. ""I do not know"" removed",random forest,DoS,Brute force,0
+"3. ""I do not know"" removed",random forest,DoS,I do not know,11568
+"3. ""I do not know"" removed",random forest,Recon,Benign,0
+"3. ""I do not know"" removed",random forest,Recon,DDoS,0
+"3. ""I do not know"" removed",random forest,Recon,DoS,0
+"3. ""I do not know"" removed",random forest,Recon,Recon,0
+"3. ""I do not know"" removed",random forest,Recon,Web-based,0
+"3. ""I do not know"" removed",random forest,Recon,Brute force,0
+"3. ""I do not know"" removed",random forest,Recon,I do not know,20000
+"3. ""I do not know"" removed",random forest,Web-based,Benign,0
+"3. ""I do not know"" removed",random forest,Web-based,DDoS,0
+"3. ""I do not know"" removed",random forest,Web-based,DoS,0
+"3. ""I do not know"" removed",random forest,Web-based,Recon,0
+"3. ""I do not know"" removed",random forest,Web-based,Web-based,0
+"3. ""I do not know"" removed",random forest,Web-based,Brute force,0
+"3. ""I do not know"" removed",random forest,Web-based,I do not know,2266
+"3. ""I do not know"" removed",random forest,Brute force,Benign,0
+"3. ""I do not know"" removed",random forest,Brute force,DDoS,0
+"3. ""I do not know"" removed",random forest,Brute force,DoS,0
+"3. ""I do not know"" removed",random forest,Brute force,Recon,0
+"3. ""I do not know"" removed",random forest,Brute force,Web-based,0
+"3. ""I do not know"" removed",random forest,Brute force,Brute force,0
+"3. ""I do not know"" removed",random forest,Brute force,I do not know,724
