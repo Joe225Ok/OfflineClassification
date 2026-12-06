@@ -12,14 +12,24 @@ permissions:
 
 jobs:
   sonarcloud:
-    name: SonarCloud analysis
-    runs-on: ubuntu-latest
+    name: Tests and SonarCloud analysis
+    # Python 3.13.7 (the version of the results) has no build for Ubuntu 26.04, which ubuntu-latest now is
+    runs-on: ubuntu-24.04
     steps:
       # Full history, so SonarCloud can find new code and blame lines
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.7"
+          cache: pip
+      - name: Install packages
+        run: pip install -r requirements.txt pytest==9.2.0 pytest-cov==7.1.0
+      - name: Run the tests with coverage
+        run: python -m pytest --cov --cov-report=xml:coverage.xml --junitxml=test-results.xml
       - name: SonarCloud scan
+        if: ${{ !cancelled() }}  # also after failed tests, so their results are shown
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

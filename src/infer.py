@@ -10,8 +10,11 @@ the reason, the top class and its probability, and whether the gate flagged it.
 
 Needs the bundle written by src/export_model.py and the saved models in data/models/ (not in the repository).
 If --out exists, you are asked before it is replaced, and the old file is kept as <name>.bak-<time>.
+--out must be inside the folder the command is run from (after resolving ".." and links), so that a command
+written by someone else, such as an AI agent, cannot overwrite files elsewhere.
 """
 import argparse
+import os
 import shutil
 import sys
 import time
@@ -36,6 +39,15 @@ def input_files(paths):
     return files
 
 
+def safe_path(path):
+    """The canonical path of `path`, if it is inside the folder the command is run from. Otherwise the command stops."""
+    resolved = os.path.realpath(path)
+    base_dir = os.path.realpath(os.getcwd())
+    if resolved != base_dir and not resolved.startswith(base_dir + os.sep):
+        raise SystemExit(f"--out {path!r} is outside the folder the command is run from ({base_dir})")
+    return Path(resolved)
+
+
 def may_replace(out, yes):
     """True if out may be written: it does not exist, --yes was given, or the user answers yes."""
     if not out.exists() or yes:
@@ -51,11 +63,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("inputs", nargs="+", help="CSV files or folders of CSV files")
     parser.add_argument("--model", required=True, choices=MODELS)
-    parser.add_argument("--out", required=True, help="CSV file to write the answers to")
+    parser.add_argument("--out", required=True, help="CSV file to write the answers to, inside the current folder")
     parser.add_argument("-y", "--yes", action="store_true", help="replace --out without asking (a backup is kept)")
     args = parser.parse_args()
 
-    out = Path(args.out)
+    out = safe_path(args.out)
     files = input_files(args.inputs)
     if not may_replace(out, args.yes):
         print("nothing written:", out, "exists")

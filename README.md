@@ -21,7 +21,10 @@ and put it in `data/raw/` (see "Reproducing the results").
 | `src/run_all.py` | Runs the whole pipeline end to end (see below) |
 | `src/export_model.py` | Collects the fitted system into one bundle for inference |
 | `src/infer.py` | Answers new flow files with the fitted system, without fitting anything |
+| `tests/` | Automated tests: `unit/`, `integration/` and `regression/` (see "Tests" below) |
 | `requirements.txt` | The exact package versions used |
+| `pyproject.toml` | Test and coverage settings |
+| `.github/workflows/sonarcloud.yml`, `sonar-project.properties` | Runs the tests and the SonarCloud analysis on GitHub |
 
 Data is kept outside `src/`. Nothing under `data/` is edited by hand.
 
@@ -86,6 +89,9 @@ python src/infer.py --model XGBoost --out answers.csv flows.csv more_flows/
   probability, and whether the gate flagged it.
 - If `--out` exists, you are asked before it is replaced (`--yes` skips the question). The old file is kept as
   `<name>.bak-<time>`.
+- `--out` must be inside the folder you run the command from, after `..` and links are resolved. Otherwise the
+  command stops and writes nothing. This way a command written by someone else, such as an AI agent, cannot
+  overwrite files elsewhere. To write somewhere else, run the command from that folder.
 
 `src/export_model.py` uses the saved feature selection and the four saved models, and stops if any is missing. It
 checks that the bundle gives the same thresholds as `data/results/thresholds.csv` and the same answers as the pipeline
@@ -94,3 +100,43 @@ on every test flow.
 **The fitted models are not in the repository.** They are too large for it (the random forest alone is about 850 MB),
 so inference needs a local run of `src/run_all.py` and `src/export_model.py` first. If you need the fitted models,
 please raise an issue.
+
+## Tests
+
+The tests need no download: they use small synthetic data and the committed tables in `data/results/`. They never
+write to `data/`: every test works in a temporary folder.
+
+| Folder | What it checks |
+|---|---|
+| `tests/unit/` | Single functions, against values worked out by hand: the 95% precision bound (299 right answers is the smallest number that reaches 99%), the thresholds, the answer rule, the gate vote, the cleaning, the time split, the metrics and safe file writing |
+| `tests/integration/` | Parts working together: the fitted gate detectors, a whole run through the overwrite safeguard, sections 3 to 9 of the pipeline on synthetic data, and an end-to-end run of `src/run_all.py`, `src/export_model.py` and `src/infer.py` on a tiny fake copy of the raw dataset |
+| `tests/regression/` | The committed tables in `data/results/` still follow the code's rules (for example, every lower bound in `thresholds.csv` matches the precision bound, and the gate keeps its 5% budget) |
+
+The fake raw data only shows that the code runs end to end and that its parts agree. It says nothing about the real
+results.
+
+### Running the tests
+
+From the repo root, after `pip install -r requirements.txt pytest pytest-cov`:
+
+```
+pytest                                   # all tests, about 1 minute
+pytest tests/unit                        # one folder only
+pytest --cov                             # with a coverage summary in the terminal
+pytest --cov --cov-report=html           # coverage per line, in htmlcov/index.html
+```
+
+`pytest --cov=.` gives the same result as `pytest --cov`: the settings in `pyproject.toml` already measure the repo
+and leave out `tests/`. Coverage reports (`.coverage`, `coverage.xml`, `htmlcov/`, `test-results.xml`) are not kept in
+the repository.
+
+### On every push
+
+The GitHub workflow `.github/workflows/sonarcloud.yml` runs on every push to `main` and on every pull request:
+
+1. It installs Python 3.13.7 and the packages in `requirements.txt` on Ubuntu 24.04.
+2. It runs all tests with coverage (`coverage.xml`) and a test report (`test-results.xml`).
+3. It sends both to SonarCloud with the code analysis, even when a test fails, so the failures show there.
+
+The results are on the Actions tab of the GitHub repository and on SonarCloud. The workflow needs the repository
+secret `SONAR_TOKEN` (GitHub: Settings, Secrets and variables, Actions).

@@ -6,7 +6,6 @@ capped sampling per category and the held-out Spoofing rows. Pass 2 re-reads the
 Last, the time split within each sub-label (earliest 60% train, next 20% validation, latest 20% test). The tables are
 cached in data/cache/ as parquet files.
 """
-import re
 import time
 
 import numpy as np
@@ -21,7 +20,7 @@ from .config import (CAPS, CATEGORIES, CLASS_INDEX, DROPPED_LABELS, FOLDER_TO_CA
 
 def label_of(path):
     """Sub-label from the file name, e.g. 'DoS-SYN_Flood3.pcap_Flow.csv' -> 'DoS-SYN_Flood'."""
-    return re.sub(r"\d+$", "", path.name.removesuffix(".pcap_Flow.csv")).rstrip("-_ ")
+    return path.name.removesuffix(".pcap_Flow.csv").rstrip("0123456789").rstrip("-_ ")
 
 
 def has_header(path):

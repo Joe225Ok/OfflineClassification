@@ -10,3 +10,9 @@ data/*
 # Python caches
 __pycache__/
 *.pyc
+
+# Test and coverage reports (made by pytest locally and in the GitHub workflow)
+.coverage
+coverage.xml
+test-results.xml
+htmlcov/

@@ -1,0 +1,9 @@
+# Test and coverage settings only. The package is run from src/ (see README.md).
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*"]  # measure src/ only
+relative_files = true   # paths in coverage.xml start at the repo root, as SonarCloud expects

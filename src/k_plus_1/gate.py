@@ -65,7 +65,7 @@ class Detectors:
             edge = dist[:, NEIGHBOURS - 1] * (1 + TIE_TOL) + TIE_TOL
             within, labels = dist <= edge[:, None], y_train[idx]
             cnt = np.stack([((labels == c) & within).sum(axis=1) for c in range(K)], axis=1).astype(float)
-            for j in np.where(within[:, -1])[0]:  # every fetched neighbour ties: count all training rows within the edge
+            for j in np.nonzero(within[:, -1])[0]:  # every fetched neighbour ties: count all training rows within the edge
                 # Exact distances to all training rows. A radius search can miss the tied rows, because the fast
                 # Euclidean formula rounds differently when feature values are large.
                 exact = np.sqrt(((X_train - Xc[j]) ** 2).sum(axis=1))
