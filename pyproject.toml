@@ -4,6 +4,6 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.coverage.run]
-source = ["."]
-omit = ["tests/*"]  # measure src/ only
+# Every .py file in src/ is counted, also a file no test imports (it shows as 0%).
+source_dirs = ["src"]
 relative_files = true   # paths in coverage.xml start at the repo root, as SonarCloud expects

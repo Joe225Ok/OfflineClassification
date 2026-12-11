@@ -6,7 +6,7 @@
 - per_class_tables: section 6 (per class and per sub-label).
 - held_out_tables: section 7 (Spoofing, the "new attack", and the gate on it).
 - calibration_table: section 8 (ECE top label, Brier, NLL; raw, fitted and capped temperature).
-- standard_tables: section 9 (standard metrics in three settings, MaxAcc and MaxF1 ceilings, confusion counts).
+- standard_tables: section 9 (standard metrics in three settings, the MaxAcc ceiling, confusion counts).
 """
 import numpy as np
 import pandas as pd
@@ -217,7 +217,7 @@ def ceiling(keys, y):
     counts = pd.crosstab(keys, y).reindex(columns=TIE_ORDER, fill_value=0)
     best = pd.Series(np.array(TIE_ORDER)[counts.to_numpy().argmax(axis=1)], index=counts.index)
     pred = best.loc[keys].to_numpy()
-    return accuracy_score(y, pred), f1_score(y, pred, labels=range(K), average="macro", zero_division=0)
+    return accuracy_score(y, pred)
 
 
 def standard_metrics(y, p, pred, scored, test_keys):
@@ -232,7 +232,7 @@ def standard_metrics(y, p, pred, scored, test_keys):
                                   if len(set(yo)) == K else np.nan),
          "attacks called benign": rate(pr == BENIGN, att), "benign called attack": rate(pr != BENIGN, ben)}
     for key_name, keys in test_keys.items():
-        r[f"MaxAcc, {key_name}"], r[f"MaxF1, {key_name}"] = ceiling(keys[scored], yo) if scored.any() else (np.nan, np.nan)
+        r[f"MaxAcc, {key_name}"] = ceiling(keys[scored], yo) if scored.any() else np.nan
     return r
 
 

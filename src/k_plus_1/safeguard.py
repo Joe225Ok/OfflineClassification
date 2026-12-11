@@ -12,6 +12,7 @@ Caches (data/cache/) and fitted models (data/models/) are only written when they
 They are written to a temporary file and renamed when complete (cache.atomic), so a failed run leaves no broken file.
 In a smoke test (QUICK), all outputs share one folder, so that whole folder is staged.
 """
+import hashlib
 import os
 import shutil
 import sys
@@ -66,8 +67,11 @@ def ask(existing, yes):
 
 
 def snapshot(folder):
-    """(size, modification time) of each file in a folder (files only, not sub-folders)."""
-    return {p.name: (p.stat().st_size, p.stat().st_mtime_ns) for p in folder.iterdir() if p.is_file()}
+    """(size, modification time, content hash) of each file in a folder (files only, not sub-folders).
+    The hash matters when a run rewrites a file with the same size within one tick of the file clock: size and
+    time then look unchanged, but the content does not."""
+    return {p.name: (p.stat().st_size, p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
+            for p in folder.iterdir() if p.is_file()}
 
 
 def promote(staged, real, backup):

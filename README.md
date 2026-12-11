@@ -8,7 +8,8 @@ Reliable Intelligent Environments, vol. 10, no. 4, pp. 501-520, 2024.
 
 Data: CIC IoT-DIAD 2024, flow-based features (CICFlowMeter), from the Canadian Institute for Cybersecurity:
 https://www.unb.ca/cic/datasets/iot-diad-2024.html. The data is not in this repository. Download it from that page
-and put it in `data/raw/` (see "Reproducing the results").
+and put it in `data/raw/` (see "Reproducing the results"). You can raise an issue in this repository to
+receive the fitted models.
 
 ## Layout
 
@@ -19,6 +20,7 @@ and put it in `data/raw/` (see "Reproducing the results").
 | `notebooks/` | `k_plus_1.ipynb`, the whole pipeline in one notebook |
 | `src/k_plus_1/` | The notebook's pipeline as Python modules: `config`, `data`, `features`, `gate`, `models`, `metrics`, `plots`, `pipeline`, `safeguard`, `cache`, and `deploy` (inference) |
 | `src/run_all.py` | Runs the whole pipeline end to end (see below) |
+| `src/audit_data.py` | Recomputes the data audit (section 0 of the notebook) from the raw files: `data/results/data_audit.json` |
 | `src/export_model.py` | Collects the fitted system into one bundle for inference |
 | `src/infer.py` | Answers new flow files with the fitted system, without fitting anything |
 | `tests/` | Automated tests: `unit/`, `integration/` and `regression/` (see "Tests" below) |
@@ -39,7 +41,8 @@ the raw data and check that they match:
    download). The raw data, the cached tables and the fitted models are not in the repository.
 3. Delete `data/results/selected_features.json`, so that the feature selection is computed again as well.
 4. From the repo root, run `python src/run_all.py --yes`.
-5. Run `git status data/`. Files listed as modified differ from the committed results.
+5. Run `python src/audit_data.py`. It recomputes the audit numbers of section 0 (about 3 minutes).
+6. Run `git status data/`. Files listed as modified differ from the committed results.
 
 Every random step uses the seed 0. A rebuild from the raw data on the machine that produced the results gave
 byte-identical tables and figures, except two random forest AUROC values that differed after the 9th decimal. Other
@@ -109,10 +112,10 @@ write to `data/`: every test works in a temporary folder.
 | Folder | What it checks |
 |---|---|
 | `tests/unit/` | Single functions, against values worked out by hand: the 95% precision bound (299 right answers is the smallest number that reaches 99%), the thresholds, the answer rule, the gate vote, the cleaning, the time split, the metrics and safe file writing |
-| `tests/integration/` | Parts working together: the fitted gate detectors, a whole run through the overwrite safeguard, sections 3 to 9 of the pipeline on synthetic data, and an end-to-end run of `src/run_all.py`, `src/export_model.py` and `src/infer.py` on a tiny fake copy of the raw dataset |
+| `tests/integration/` | Parts working together: the fitted gate detectors, a whole run through the overwrite safeguard, sections 3 to 9 of the pipeline on synthetic data, and an end-to-end run of `src/run_all.py`, `src/export_model.py` and `src/infer.py` on a tiny synthetic dataset with the folder layout, file names and columns of the raw data |
 | `tests/regression/` | The committed tables in `data/results/` still follow the code's rules (for example, every lower bound in `thresholds.csv` matches the precision bound, and the gate keeps its 5% budget) |
 
-The fake raw data only shows that the code runs end to end and that its parts agree. It says nothing about the real
+The synthetic raw data only shows that the code runs end to end and that its parts agree. It says nothing about the real
 results.
 
 ### Running the tests
@@ -126,8 +129,9 @@ pytest --cov                             # with a coverage summary in the termin
 pytest --cov --cov-report=html           # coverage per line, in htmlcov/index.html
 ```
 
-`pytest --cov=.` gives the same result as `pytest --cov`: the settings in `pyproject.toml` already measure the repo
-and leave out `tests/`. Coverage reports (`.coverage`, `coverage.xml`, `htmlcov/`, `test-results.xml`) are not kept in
+Use `pytest --cov` without a folder. The settings in `pyproject.toml` then count every file in `src/`, also a file
+that no test imports (it shows as 0%). `pytest --cov=.` replaces these settings and can leave such files out of the
+report, which makes the coverage look higher than it is. Coverage reports (`.coverage`, `coverage.xml`, `htmlcov/`, `test-results.xml`) are not kept in
 the repository.
 
 ### On every push
@@ -140,3 +144,6 @@ The GitHub workflow `.github/workflows/sonarcloud.yml` runs on every push to `ma
 
 The results are on the Actions tab of the GitHub repository and on SonarCloud. The workflow needs the repository
 secret `SONAR_TOKEN` (GitHub: Settings, Secrets and variables, Actions).
+
+`Artificial Intelligence (AI) Disclosure`
+During the preparation of this work, the author used Claude Opus 5.5 (Anthropic) to generate initial boilerplate code. The research methodology and design were developed by the author. All AI-generated code was reviewed, revised, and validated by the author, who takes full responsibility for the final code and the content of this work.

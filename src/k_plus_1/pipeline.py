@@ -108,7 +108,7 @@ def run():
     standard.to_csv(out / "standard_metrics.csv")
     confusion.to_csv(out / "confusion.csv", index=False)
     show("standard metrics", standard[["rows answered", "accuracy", "MaxAcc, model inputs", "macro F1",
-                                       "MaxF1, model inputs", "weighted F1", "AUC-ROC (OvR, macro)",
+                                       "weighted F1", "AUC-ROC (OvR, macro)",
                                        "attacks called benign", "benign called attack", f"MaxAcc, {all_key}"]].round(4))
     plots.plot_confusions(systems, y_test, len(Y["spoofing"]), flags, fig_dir)
     print("\nfigures written to", fig_dir)

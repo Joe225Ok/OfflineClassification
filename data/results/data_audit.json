@@ -1,0 +1,218 @@
+{
+ "files": 132,
+ "files with a header row": 127,
+ "distinct headers": 1,
+ "columns": 84,
+ "files without a header row": [
+  {
+   "file": "DoS/DoS-TCP_Flood/DoS-TCP_Flood.pcap_Flow.csv",
+   "rows": 1
+  },
+  {
+   "file": "DoS/DoS-TCP_Flood/DoS-TCP_Flood1.pcap_Flow.csv",
+   "rows": 1
+  },
+  {
+   "file": "DoS/DoS-TCP_Flood/DoS-TCP_Flood10.pcap_Flow.csv",
+   "rows": 1
+  },
+  {
+   "file": "DoS/DoS-TCP_Flood/DoS-TCP_Flood2.pcap_Flow.csv",
+   "rows": 1
+  },
+  {
+   "file": "DoS/DoS-TCP_Flood/DoS-TCP_Flood3.pcap_Flow.csv",
+   "rows": 1
+  }
+ ],
+ "Label values": [
+  "NeedManualLabel"
+ ],
+ "empty folders": [
+  "DDoS/DDoS-PSHACK_Flood",
+  "DDoS/DDoS-RSTFINFlodd",
+  "DDoS/DDoS-SYN_Flood",
+  "DDoS/DDoS-SlowLoris",
+  "DDoS/DDoS-SynonymousIP_Flood",
+  "DDoS/DDoS-TCP_Flood",
+  "DDoS/DDoS-UDP_Flood",
+  "DDoS/DDoS-UDP_Fragmentation"
+ ],
+ "flows (files with a header row)": 27809999,
+ "flows kept by the cleaning (sub-labels used)": 27112397,
+ "flows of the dropped sub-labels": {
+  "DDoS-ICMP_Flood": 202251,
+  "DDoS-ICMP_Fragmentation": 320757,
+  "Mirai-greeth_flood": 174588
+ },
+ "per sub-label": {
+  "BenignTraffic": {
+   "folder": "Benign",
+   "files": 4,
+   "flows": 398330,
+   "first flow": "2022-10-07",
+   "last flow": "2022-10-08",
+   "flows kept by the cleaning": 398330
+  },
+  "DDoS-ACK_Fragmentation": {
+   "folder": "DDoS",
+   "files": 13,
+   "flows": 2450086,
+   "first flow": "2022-10-25",
+   "last flow": "2022-10-26",
+   "flows kept by the cleaning": 2450086
+  },
+  "DDoS-HTTP_Flood": {
+   "folder": "DDoS",
+   "files": 1,
+   "flows": 505720,
+   "first flow": "2022-09-14",
+   "last flow": "2022-11-07",
+   "flows kept by the cleaning": 505720
+  },
+  "DDoS-ICMP_Flood": {
+   "folder": "DDoS",
+   "files": 27,
+   "flows": 202251,
+   "first flow": "2022-09-06",
+   "last flow": "2022-11-28",
+   "flows kept by the cleaning": 0
+  },
+  "DDoS-ICMP_Fragmentation": {
+   "folder": "DDoS",
+   "files": 20,
+   "flows": 320757,
+   "first flow": "2022-10-04",
+   "last flow": "2022-11-29",
+   "flows kept by the cleaning": 0
+  },
+  "DNS_Spoofing": {
+   "folder": "Spoofing",
+   "files": 1,
+   "flows": 74856,
+   "first flow": "2022-11-15",
+   "last flow": "2022-11-16",
+   "flows kept by the cleaning": 74856
+  },
+  "DictionaryBruteForce": {
+   "folder": "BruteForce",
+   "files": 1,
+   "flows": 3619,
+   "first flow": "2022-10-14",
+   "last flow": "2022-10-17",
+   "flows kept by the cleaning": 3619
+  },
+  "DoS-HTTP_Flood": {
+   "folder": "DoS",
+   "files": 2,
+   "flows": 1642744,
+   "first flow": "2022-08-08",
+   "last flow": "2022-08-09",
+   "flows kept by the cleaning": 1642744
+  },
+  "DoS-SYN_Flood": {
+   "folder": "DoS",
+   "files": 8,
+   "flows": 16290644,
+   "first flow": "2022-08-02",
+   "last flow": "2022-08-05",
+   "flows kept by the cleaning": 16290644
+  },
+  "DoS-UDP_Flood": {
+   "folder": "DoS",
+   "files": 15,
+   "flows": 5210536,
+   "first flow": "2022-08-09",
+   "last flow": "2022-08-16",
+   "flows kept by the cleaning": 5210530
+  },
+  "MITM-ArpSpoofing": {
+   "folder": "Spoofing",
+   "files": 2,
+   "flows": 82382,
+   "first flow": "2022-10-17",
+   "last flow": "2022-10-18",
+   "flows kept by the cleaning": 82382
+  },
+  "Mirai-greeth_flood": {
+   "folder": "Mirai",
+   "files": 29,
+   "flows": 174588,
+   "first flow": "2023-01-12",
+   "last flow": "2023-01-18",
+   "flows kept by the cleaning": 0
+  },
+  "SqlInjection": {
+   "folder": "Web-Based",
+   "files": 1,
+   "flows": 6603,
+   "first flow": "2022-10-03",
+   "last flow": "2022-10-03",
+   "flows kept by the cleaning": 6603
+  },
+  "Uploading_Attack": {
+   "folder": "Web-Based",
+   "files": 1,
+   "flows": 1348,
+   "first flow": "2023-02-14",
+   "last flow": "2023-02-14",
+   "flows kept by the cleaning": 1348
+  },
+  "VulnerabilityScan": {
+   "folder": "Recon",
+   "files": 1,
+   "flows": 442158,
+   "first flow": "2022-10-03",
+   "last flow": "2022-10-04",
+   "flows kept by the cleaning": 442158
+  },
+  "XSS": {
+   "folder": "Web-Based",
+   "files": 1,
+   "flows": 3377,
+   "first flow": "2023-02-14",
+   "last flow": "2023-02-14",
+   "flows kept by the cleaning": 3377
+  }
+ },
+ "NaN per column": {
+  "Flow Bytes/s": 86355
+ },
+ "infinite per column": {
+  "Flow Bytes/s": 3378,
+  "Flow Packets/s": 89733
+ },
+ "negative per column": {
+  "Flow Duration": 2,
+  "Flow Bytes/s": 2,
+  "Flow Packets/s": 2,
+  "Flow IAT Mean": 2,
+  "Flow IAT Max": 2,
+  "Flow IAT Min": 7,
+  "Fwd IAT Min": 1,
+  "Bwd IAT Total": 1,
+  "Bwd IAT Mean": 1,
+  "Bwd IAT Min": 2
+ },
+ "0 in every flow": [
+  "Bwd PSH Flags",
+  "Fwd URG Flags",
+  "Bwd URG Flags",
+  "URG Flag Count",
+  "Fwd Bytes/Bulk Avg",
+  "Fwd Packet/Bulk Avg",
+  "Fwd Bulk Rate Avg"
+ ],
+ "zero duration": 89733,
+ "zero duration is exactly the undefined rates": true,
+ "protocols": [
+  0,
+  6,
+  17
+ ],
+ "longest flow (microseconds)": 120000000.0,
+ "rows with a negative value": {
+  "DDoS-ICMP_Flood": 1,
+  "DoS-UDP_Flood": 6
+ }
+}

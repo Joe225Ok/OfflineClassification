@@ -50,7 +50,7 @@ def plot_gate_roc(score, gate_held, path):
 
 
 def plot_matrices(mats, row_names, col_names, title, path):
-    fig, axes = plt.subplots(1, len(MODELS), figsize=(4.0 * len(MODELS), 0.5 * len(row_names) + 1.6), squeeze=False)
+    fig, axes = plt.subplots(1, len(MODELS), figsize=(3.0 * len(MODELS), 0.42 * len(row_names) + 1.5), squeeze=False)
     for ax, m in zip(axes[0], MODELS):
         cm = mats[m].astype(float)
         share = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)
@@ -59,13 +59,13 @@ def plot_matrices(mats, row_names, col_names, title, path):
             for b in range(cm.shape[1]):
                 if cm[a, b]:
                     ax.text(b, a, f"{share[a, b]:.0%}" if share[a, b] >= 0.005 else "<1%", ha="center", va="center",
-                            fontsize=7, color="white" if share[a, b] > 0.5 else INK)
-        ax.set_xticks(range(len(col_names)), [SHORT[c] for c in col_names], fontsize=7.5, rotation=90)
-        ax.set_yticks(range(len(row_names)), [SHORT[c] for c in row_names], fontsize=7.5)
+                            fontsize=9.5, color="white" if share[a, b] > 0.5 else INK)
+        ax.set_xticks(range(len(col_names)), [SHORT[c] for c in col_names], fontsize=10, rotation=90)
+        ax.set_yticks(range(len(row_names)), [SHORT[c] for c in row_names], fontsize=10)
         ax.grid(False)
-        ax.set_title(m, loc="left", fontsize=10)
-    axes[0][0].set_ylabel("true class", fontsize=9)
-    fig.suptitle(title, x=0.01, ha="left", fontsize=11)
+        ax.set_title(m, loc="left", fontsize=12)
+    axes[0][0].set_ylabel("true class", fontsize=11)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=12)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

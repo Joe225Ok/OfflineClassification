@@ -12,7 +12,7 @@ import pytest  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 from k_plus_1 import metrics, plots  # noqa: E402
-from k_plus_1.config import BENIGN, CATEGORIES, EVAL_PARTS, IDK, K, MODELS, OOD_BUDGET  # noqa: E402
+from k_plus_1.config import CATEGORIES, EVAL_PARTS, IDK, K, MODELS, OOD_BUDGET  # noqa: E402
 from k_plus_1.gate import Detectors, gate_flags, part_scores, set_gate  # noqa: E402
 from k_plus_1.models import answers, build_system, fit_models, infer  # noqa: E402
 
@@ -20,11 +20,11 @@ SELECTED = ["f0", "f1", "f2", "f3"]
 ROWS = {"train": 500, "cal": 200, "thr": 500, "test": 200}
 
 
-def frame(rng, per_class, centre_of):
-    """per_class rows per class; class c sits around centre_of(c) in the 4 features."""
+def frame(rng, per_class, center_of):
+    """per_class rows per class. Class c sits around center_of(c) in the 4 features."""
     parts = []
     for c in range(K):
-        X = rng.normal(loc=centre_of(c), scale=0.5, size=(per_class, len(SELECTED)))
+        X = rng.normal(loc=center_of(c), scale=0.5, size=(per_class, len(SELECTED)))
         parts.append(pd.DataFrame(X, columns=SELECTED).assign(y=c, category=CATEGORIES[c], Label=f"{CATEGORIES[c]}-a"))
     f = pd.concat(parts, ignore_index=True)
     f["hash"] = pd.util.hash_pandas_object(f[SELECTED].round(1), index=False).to_numpy()
@@ -39,8 +39,8 @@ def run(tmp_path_factory):
     C.MODEL_DIR = folder  # module-scoped run: set by hand (the autouse fixture is per test)
     try:
         rng = np.random.default_rng(0)
-        centre = lambda c: np.eye(len(SELECTED))[c % len(SELECTED)] * 8 + (c // len(SELECTED)) * 8  # noqa: E731
-        frames = {p: frame(rng, n, centre) for p, n in ROWS.items()}
+        center = lambda c: np.eye(len(SELECTED))[c % len(SELECTED)] * 8 + (c // len(SELECTED)) * 8  # noqa: E731
+        frames = {p: frame(rng, n, center) for p, n in ROWS.items()}
         spoof = pd.DataFrame(rng.normal(loc=-30, scale=0.5, size=(300, len(SELECTED))), columns=SELECTED)
         frames["spoofing"] = spoof.assign(y=-1, category="Spoofing", Label="Spoofing-a")
 
@@ -118,7 +118,11 @@ def test_result_tables(run, tmp_path):
     assert (confusion.groupby(["setting", "model"])["rows"].sum() == len(y_test)).all()
     forced = standard.xs(metrics.SETTINGS[0], level="setting")
     assert (forced["rows answered"] == 1.0).all()
-    assert (standard["attacks called benign"].dropna() <= 1).all() and BENIGN == 0
+    # setting 2 scores the flows the gate lets through, setting 3 the flows that get a class: the shares must match
+    gated = standard.xs(metrics.SETTINGS[1], level="setting")
+    assert np.allclose(gated["rows answered"], 1 - flags["test"].mean())
+    answered = standard.xs(metrics.SETTINGS[2], level="setting")
+    assert np.allclose(answered.loc[MODELS, "rows answered"], known.loc[MODELS, "coverage"])
 
     plots.plot_gate_roc(run["score"], gate_held, tmp_path / "gates_spoofing.png")
     plots.plot_confusions(systems, y_test, len(Y["spoofing"]), flags, tmp_path)

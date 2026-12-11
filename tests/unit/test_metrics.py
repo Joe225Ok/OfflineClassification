@@ -41,7 +41,9 @@ def test_group_row():
     assert r[IDK] == pytest.approx(1 / 5)
     assert r["called Benign"] == pytest.approx(1 / 5)
     assert r["another class"] == pytest.approx(1 / 5)
-    assert r["most common wrong class"] in ("Benign", "Recon")
+    # one wrong answer each for Benign and Recon: a tie, which np.argmax gives to the lower class number (Benign)
+    assert r["most common wrong class"] == "Benign"
+    assert group_row(np.array([1, 3, 3, BENIGN]), None, y_class)["most common wrong class"] == "Recon"
 
 
 def test_calibration_of_perfect_answers():
@@ -67,12 +69,12 @@ def test_calibration_of_underconfident_answers():
 def test_ceiling_gives_each_group_its_majority_class():
     keys = np.array([1, 1, 1, 2, 2])
     y = np.array([0, 0, 3, 4, 4])
-    acc, _ = ceiling(keys, y)
+    acc = ceiling(keys, y)
     assert acc == pytest.approx(4 / 5)  # one row of group 1 cannot be told apart from the others
 
 
 def test_ceiling_tie_goes_to_the_attack_class():
-    acc, _ = ceiling(np.array([7, 7]), np.array([BENIGN, 2]))
+    acc = ceiling(np.array([7, 7]), np.array([BENIGN, 2]))
     assert acc == 0.5
 
 

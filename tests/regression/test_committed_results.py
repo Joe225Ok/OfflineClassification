@@ -64,3 +64,31 @@ def test_known_traffic_shares_add_up():
 def test_selected_features_are_saved():
     sel = json.loads((RESULTS / "selected_features.json").read_text())
     assert sel["selected"] and len(set(sel["selected"])) == len(sel["selected"])
+
+
+@pytest.fixture(scope="module")
+def data_audit():
+    return json.loads((RESULTS / "data_audit.json").read_text(encoding="utf-8"))
+
+
+def test_audit_agrees_with_the_sampling_plan(data_audit):
+    """The flows the audit keeps per sub-label are the flows section 1 could sample from (two separate code paths)."""
+    plan = pd.read_csv(RESULTS / "sampling_plan.csv").set_index("label")
+    for label, row in plan[plan["category"] != "Spoofing"].iterrows():  # Spoofing's pool is deduplicated first
+        assert data_audit["per sub-label"][label]["flows kept by the cleaning"] == row["available"], label
+
+
+def test_audit_agrees_with_the_cleaning(data_audit):
+    dropped = pd.read_csv(RESULTS / "cleaning_dropped.csv", index_col=0).iloc[:, 0]
+    used = {k: v for k, v in data_audit["rows with a negative value"].items() if k in dropped.index}
+    assert used == {k: int(v) for k, v in dropped.items() if v}
+    for label, r in data_audit["per sub-label"].items():
+        if label in dropped.index:
+            assert r["flows"] - r["flows kept by the cleaning"] == dropped[label], label
+
+
+def test_audit_zero_durations_are_the_undefined_rates(data_audit):
+    assert data_audit["zero duration is exactly the undefined rates"]
+    assert data_audit["infinite per column"]["Flow Packets/s"] == data_audit["zero duration"]
+    assert (data_audit["NaN per column"]["Flow Bytes/s"] + data_audit["infinite per column"]["Flow Bytes/s"]
+            == data_audit["zero duration"])

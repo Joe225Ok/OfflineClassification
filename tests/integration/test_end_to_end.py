@@ -1,11 +1,13 @@
-"""The whole pipeline on a tiny fake copy of the raw dataset: src/run_all.py (data, feature selection, gate, models,
-every table and figure), then src/export_model.py (the deploy bundle) and src/infer.py (answers for new flows).
+"""The whole pipeline on a tiny synthetic dataset with the layout of the raw data: src/run_all.py (data, feature
+selection, gate, models, every table and figure), then src/export_model.py (the deploy bundle) and src/infer.py
+(answers for new flows).
 
-The fake raw files have the folder layout, file names and columns of CIC IoT-DIAD 2024 (flow-based features), but
+The synthetic raw files have the folder layout, file names and columns of CIC IoT-DIAD 2024 (flow-based features), but
 only about 150 made-up rows per sub-label. They test that the code runs end to end and that its parts agree with each
 other. They say nothing about the real results. Everything is written to a temporary folder: the real data/ folder is
 not touched.
 """
+import json
 import runpy
 import sys
 from pathlib import Path
@@ -39,10 +41,10 @@ EXPECTED_TABLES = ["gate.csv", "thresholds.csv", "known_traffic.csv", "bootstrap
 EXPECTED_FIGURES = ["gates_spoofing.png", "confusion_forced.png", "confusion_k_plus_1.png", "confusion_covered.png"]
 
 
-def fake_flows(rng, place, n, start, label):
+def synthetic_flows(rng, place, n, start, label):
     """n CICFlowMeter-like rows around `place`. The first row has a negative value (dropped by the cleaning), the
-    second a zero duration (its rates are set to 0), and one feature is constant and one a copy of another (both
-    dropped by the feature rules)."""
+    second a zero duration with undefined rates (set to 0 by the cleaning), and one feature is constant and one a copy
+    of another (both dropped by the feature rules)."""
     fwd = np.abs(rng.normal(10 * place + 5, 1.0, n))
     df = pd.DataFrame({
         "Flow ID": [f"10.0.0.{place}-{i}" for i in range(n)], "Src IP": "10.0.0.1", "Src Port": 1000 + np.arange(n),
@@ -57,6 +59,7 @@ def fake_flows(rng, place, n, start, label):
         "Fwd Pkts Copy": 2 * fwd, "Unused Flag": 0.0, "Label": label})
     df.loc[0, "Tot Bwd Pkts"] = -1.0
     df.loc[1, "Flow Duration"] = 0.0
+    df.loc[1, ["Flow Bytes/s", "Flow Packets/s"]] = [np.nan, np.inf]  # undefined rates, as in the real files
     return df
 
 
@@ -67,10 +70,10 @@ def write_raw(raw_dir):
         for k, (name, place) in enumerate(files):
             (raw_dir / folder).mkdir(parents=True, exist_ok=True)
             label = data.label_of(Path(name))
-            fake_flows(rng, place, ROWS_PER_FILE, start + pd.Timedelta(hours=k), label).to_csv(
+            synthetic_flows(rng, place, ROWS_PER_FILE, start + pd.Timedelta(hours=k), label).to_csv(
                 raw_dir / folder / name, index=False)
     for folder, name in DROPPED_FILES:
-        fake_flows(rng, 9, 5, start, data.label_of(Path(name))).to_csv(raw_dir / folder / name, index=False)
+        synthetic_flows(rng, 9, 5, start, data.label_of(Path(name))).to_csv(raw_dir / folder / name, index=False)
     # a file without a header row, as some files of the real dataset: skipped
     (raw_dir / "Recon" / "Recon-PingSweep1.pcap_Flow.csv").write_text("1,2,3\n4,5,6\n")
 
@@ -91,6 +94,10 @@ def e2e(tmp_path_factory):
         mp.setattr(C, "PARQUET", {n: dirs["DATA_OUT"] / f"{n}.parquet" for n in C.PARQUET})
         mp.setattr(data, "QUICK", None)
 
+        # 0. the data audit, as `python src/audit_data.py`
+        runpy.run_path(str(SRC / "audit_data.py"), run_name="__main__")
+        audit = json.loads((dirs["OUT"] / "data_audit.json").read_text(encoding="utf-8"))
+
         # 1. the whole pipeline, as `python src/run_all.py --yes`
         mp.setattr(sys, "argv", ["run_all.py", "--yes"])
         with pytest.raises(SystemExit) as run_exit:
@@ -107,8 +114,9 @@ def e2e(tmp_path_factory):
         # 4. answers for new flows, as `python src/infer.py --model XGBoost --out answers.csv --yes <files>`
         new = root / "new_flows"
         new.mkdir()
-        flows = pd.concat([fake_flows(np.random.default_rng(1), 2, 20, pd.Timestamp("2024-04-01"), "DoS-UDP_Flood"),
-                           fake_flows(np.random.default_rng(2), 40, 20, pd.Timestamp("2024-04-01"), "DNS_Spoofing")],
+        day = pd.Timestamp("2024-04-01")
+        flows = pd.concat([synthetic_flows(np.random.default_rng(1), 2, 20, day, "DoS-UDP_Flood"),
+                           synthetic_flows(np.random.default_rng(2), 40, 20, day, "DNS_Spoofing")],
                           ignore_index=True)
         flows.to_csv(new / "flows.csv", index=False)
         out = root / "answers" / "answers.csv"
@@ -122,7 +130,7 @@ def e2e(tmp_path_factory):
         mp.setattr(sys, "argv", ["infer.py", "--model", "MLP", "--out", str(out), str(new / "flows.csv")])
         runpy.run_path(str(SRC / "infer.py"), run_name="__main__")
 
-        yield {"root": root, "dirs": dirs, "run_exit": run_exit.value.code, "rerun_exit": rerun_exit.value.code,
+        yield {"audit": audit, "root": root, "dirs": dirs, "run_exit": run_exit.value.code, "rerun_exit": rerun_exit.value.code,
                "first_thresholds": first_thresholds, "first_answers": first_answers, "out": out, "flows": flows}
 
 
@@ -148,7 +156,6 @@ def test_cleaning_and_sampling(e2e):
 
 
 def test_feature_rules(e2e):
-    import json
     sel = json.loads((e2e["dirs"]["OUT"] / "selected_features.json").read_text())
     assert sel["dropped by rule"]["Unused Flag"] == "constant in training"
     assert sel["dropped by rule"]["Fwd Pkts Copy"].startswith("|Spearman| 1.0000 with Tot Fwd Pkts")
@@ -220,3 +227,22 @@ def test_run_is_refused_without_permission(e2e, monkeypatch):
     ran = []
     assert not safeguard.run_safely(lambda: ran.append(1), yes=False)
     assert not ran
+
+
+def test_data_audit(e2e):
+    a = e2e["audit"]
+    n_files = sum(len(f) for f in FILES.values()) + len(DROPPED_FILES)
+    assert a["files"] == n_files + 1 and a["files with a header row"] == n_files
+    assert a["files without a header row"] == [{"file": "Recon/Recon-PingSweep1.pcap_Flow.csv", "rows": 2}]
+    assert a["distinct headers"] == 1 and a["Label values"] == sorted(
+        {data.label_of(Path(n)) for f in FILES.values() for n, _ in f} | {data.label_of(Path(n)) for _, n in DROPPED_FILES})
+    assert a["flows of the dropped sub-labels"] == {data.label_of(Path(n)): 5 for _, n in DROPPED_FILES}
+    # one zero-duration flow per file, and its two rates are exactly the undefined values
+    assert a["zero duration"] == n_files and a["zero duration is exactly the undefined rates"]
+    assert a["0 in every flow"] == ["Unused Flag"]
+    assert a["protocols"] == [1, 6, 17]
+    kept = a["per sub-label"]["BenignTraffic"]
+    assert kept["files"] == 2 and kept["flows"] == 2 * ROWS_PER_FILE
+    assert kept["flows kept by the cleaning"] == 2 * (ROWS_PER_FILE - 1)  # one negative row per file
+    assert a["flows kept by the cleaning (sub-labels used)"] == sum(
+        len(f) * (ROWS_PER_FILE - 1) for f in FILES.values())
